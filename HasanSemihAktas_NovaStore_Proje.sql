@@ -82,6 +82,12 @@ CREATE TABLE OrderDetails (
 );
 GO
 
+-- ► Bölüm 1 Kontrol: Oluşturulan tabloları listele
+SELECT TABLE_NAME AS TabloAdı
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE';
+GO
+
 
 -- =====================================================
 -- BÖLÜM 2: VERİ GİRİŞİ (DML - INSERT)
@@ -174,6 +180,14 @@ INSERT INTO OrderDetails (OrderID, ProductID, Quantity) VALUES
 -- Sipariş 10 → Erkek Mont (2 × 850) + Spor Ayakkabı (1 × 1500) = 3200
 (10,  4, 2),
 (10,  6, 1);
+GO
+
+-- ► Bölüm 2 Kontrol: Tablolara eklenen kayıt sayıları
+SELECT 'Categories'   AS Tablo, COUNT(*) AS KayıtSayısı FROM Categories
+UNION ALL SELECT 'Products',     COUNT(*) FROM Products
+UNION ALL SELECT 'Customers',    COUNT(*) FROM Customers
+UNION ALL SELECT 'Orders',       COUNT(*) FROM Orders
+UNION ALL SELECT 'OrderDetails', COUNT(*) FROM OrderDetails;
 GO
 
 
